@@ -1,0 +1,386 @@
+/* --- Variables de Color (Facilita cambiar colores en el futuro) --- */
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --amarillo-principal: #ffcc00;
+    --naranja-hover: #e0a800;
+    --texto-oscuro: #2d3748;
+    --verde-esperanza: #2c7a7b;
+}
+
+/* --- Reseteo básico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f7fafc; /* Un gris casi blanco para que las tarjetas resalten */
+}
+
+/* --- Barra de Navegación --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--verde-esperanza);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4a5568;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--verde-esperanza);
+}
+
+/* --- Sección Principal (Hero) --- */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('https://www.coneval.org.mx/Medicion/PublishingImages/Pobreza_municipal/2020/1_mun_pz20.jpg') center/cover;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: row; /* Pone los elementos lado a lado */
+    flex-wrap: wrap; /* Si la pantalla es pequeña, los baja en lugar de aplastarlos */
+    justify-content: center;
+    align-items: flex-start; /* Obliga a que todo empiece desde arriba, evitando recortes */
+    padding: 120px 20px 60px 20px;
+    gap: 40px; /* Espacio respirable entre columnas */
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 300px;
+    max-width: 450px;
+    color: white;
+    text-align: left; /* Alineado a la izquierda se ve más elegante */
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 35px;
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+/* --- Botón de Llamado a la Acción --- */
+.btn-primary, .btn-warning {
+    display: inline-block;
+    padding: 15px 35px;
+    background-color: var(--amarillo-principal);
+    color: var(--texto-oscuro);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover, .btn-warning:hover {
+    background-color: var(--naranja-hover);
+    transform: translateY(-3px);
+}
+
+/* --- Sección del Mapa --- */
+.map-section {
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    text-align: center;
+    padding: 0; /* Quitamos el padding extra que estiraba la caja */
+}
+
+.map-section h2, .map-section p {
+    color: white;
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    margin: 20px auto;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    overflow: hidden;
+    background: #edf2f7;
+}
+/* --- Los Puntos Brillantes --- */
+.marker {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #e53e3e;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 0 rgba(229, 62, 62, 0.4);
+    animation: pulse 2s infinite;
+}
+
+.punto-1 { top: 40%; left: 30%; }
+.punto-2 { top: 60%; left: 50%; }
+.punto-3 { top: 85%; left: 75%; }
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(229, 62, 62, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); }
+}
+
+.marker::after {
+    content: attr(data-info);
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2d3748;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.marker:hover::after {
+    opacity: 1;
+}
+
+/* --- Tarjetas Interactivas --- */
+.cards-container {
+    flex: 1;
+    min-width: 280px;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column; /* Apila las tarjetas verticalmente a la derecha */
+    gap: 20px;
+    padding: 0;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 260px;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Ajuste de imagen de TheMealDB */
+#contenedor-receta img {
+    height: 100px !important; /* Mantiene la imagen de buen tamaño sin romper la tarjeta */
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* =========================================
+   ESTILOS DE LOGIN Y REGISTRO
+========================================= */
+.auth-body {
+    background: linear-gradient(135deg, var(--amarillo-principal) 0%, #f39c12 100%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    border-top: 5px solid var(--amarillo-principal);
+}
+
+.auth-card .form-control {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    color: var(--amarillo-principal);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.mision-badge {
+    background: #fff3cd;
+    color: #856404;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.btn-hambre {
+    background-color: var(--amarillo-principal);
+    border: none;
+    color: var(--texto-oscuro);
+    font-weight: bold;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    transition: 0.3s;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-hambre:hover {
+    background-color: var(--naranja-hover);
+    transform: translateY(-2px);
+}
+
+.main-footer {
+    background-color: #1a202c; /* Un tono oscuro elegante */
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    width: 100%;
+    border-top: 4px solid #ffcc00;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.social-links {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 1.5rem;
+}
+
+.social-links a {
+    color: white;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #ffcc00;
+    transform: scale(1.2);
+}
+
+/* =========================================
+   SECCIÓN DE IMPACTO Y GRÁFICAS
+========================================= */
+.impact-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    gap: 30px;
+}
+
+.storytelling {
+    flex: 1;
+    min-width: 300px;
+}
+
+.storytelling h2 {
+    color: var(--verde-esperanza);
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.storytelling p {
+    color: #4a5568;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.impact-numbers {
+    display: flex;
+    gap: 20px;
+}
+
+.number-box {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--amarillo-principal);
+    flex: 1;
+}
+
+.big-num {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--texto-oscuro);
+}
+
+.text-danger {
+    color: #e53e3e; /* Rojo para resaltar el dato negativo */
+}
+
+.small-text {
+    font-size: 0.9rem;
+    color: #718096;
+    font-weight: 600;
+}
+
+.chart-container {
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+    margin: 0 auto;
+}

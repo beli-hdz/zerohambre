@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hambre Cero | Juntos podemos lograrlo</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/706/706164.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="logo">🍽️ Hambre Cero</div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li id="nav-problematica"><a href="#seccion-problematica">La Problemática</a></li>
+            <li id="nav-graficas"><a href="#seccion-graficas">Gráficas</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Un mundo sin hambre es posible</h1>
+            <p>Únete a nuestra misión para reducir el desperdicio de alimentos, compartir recursos y asegurar que todos tengan un plato en la mesa.</p>
+            <a href="login.php" id="btn-login" class="btn btn-warning">Quiero Ayudar</a>
+        </div>
+        
+        <section class="cards-container">
+            <div class="card" id="tarjeta-donar" onclick="desplegarDonacion()" style="cursor: pointer; transition: 0.3s; border-bottom: 4px solid transparent;">
+                <h3><i class="fas fa-hand-holding-heart"></i> Dona Alimentos</h3>
+                <p>Inspírate y conecta con bancos de comida locales.</p>
+                <span style="display: block; margin-top: 10px; color: #e53e3e; font-weight: bold; font-size: 0.9rem;">
+                    ▶ Ver detalles
+                </span>
+            </div>
+            
+            <div id="tarjeta-voluntario"></div>
+            
+            <div class="card" id="tarjeta-educa" onclick="desplegarVideos()" style="cursor: pointer; transition: 0.3s; border-bottom: 4px solid transparent;">
+                <h3><i class="fas fa-play-circle"></i> Educa</h3>
+                <p>Haz clic aquí para ver documentales y aprender más sobre el desperdicio.</p>
+                <span style="display: block; margin-top: 10px; color: #2c7a7b; font-weight: bold; font-size: 0.9rem;">
+                    ▶ Ver 3 Videos
+                </span>
+            </div>
+        </section>
+
+        <div id="contenedor-donacion" style="display: none; width: 90%; max-width: 600px; margin: 20px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center;">
+            <h2 style="color: #e53e3e; margin-bottom: 15px;"><i class="fas fa-box-open"></i> Centros de Acopio</h2>
+            
+            <p style="color: #4a5568; font-size: 0.95rem; margin-bottom: 10px;">La comida que compartes puede convertirse en un plato así:</p>
+            
+            <div id="donacion-imagen-api" style="margin-bottom: 20px;">
+                <i class="fas fa-spinner fa-spin" style="color: #ffcc00; font-size: 24px;"></i>
+            </div>
+
+            <div id="donacion-mensaje-rol" style="background-color: #f7fafc; padding: 15px; border-radius: 8px; border-left: 4px solid #718096; margin-bottom: 20px; text-align: left;">
+                </div>
+
+            <button onclick="ocultarDonacion()" class="btn btn-warning" style="border: none; cursor: pointer; border-radius: 8px; padding: 10px 20px; font-weight: bold;">
+                <i class="fas fa-times"></i> Cerrar
+            </button>
+        </div>
+
+        <div id="contenedor-videos" style="display: none; width: 90%; max-width: 1000px; margin: 20px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center;">
+            <h2 style="color: #2c7a7b; margin-bottom: 20px;"><i class="fas fa-film"></i> Aprende sobre el Hambre Cero</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+                <div style="flex: 1; min-width: 280px;">
+                    <iframe style="width: 100%; height: 200px; border-radius: 10px;" src="https://www.youtube.com/embed/RPs2s8PAiMY" title="Hambre Cero Nuevo León" frameborder="0" allowfullscreen></iframe>
+                    <p style="font-size: 0.85rem; color: #4a5568; margin-top: 8px;"><b>1.</b> Programa "Hambre Cero" en Nuevo León.</p>
+                </div>
+                <div style="flex: 1; min-width: 280px;">
+                    <iframe style="width: 100%; height: 200px; border-radius: 10px;" src="https://www.youtube.com/embed/TnlC3zbUWfI" title="UNAM Hambre Cero" frameborder="0" allowfullscreen></iframe>
+                    <p style="font-size: 0.85rem; color: #4a5568; margin-top: 8px;"><b>2.</b> México en la búsqueda del Hambre Cero.</p>
+                </div>
+                <div style="flex: 1; min-width: 280px;">
+                    <iframe style="width: 100%; height: 200px; border-radius: 10px;" src="https://www.youtube.com/embed/VscbQ8MRIoM" title="Desperdicio de alimentos" frameborder="0" allowfullscreen></iframe>
+                    <p style="font-size: 0.85rem; color: #4a5568; margin-top: 8px;"><b>3.</b> El desafío ambiental del desperdicio.</p>
+                </div>
+            </div>
+            
+            <button onclick="ocultarVideos()" class="btn btn-warning" style="margin-top: 20px; border: none; cursor: pointer; border-radius: 8px; padding: 10px 20px; font-weight: bold;">
+                <i class="fas fa-times"></i> Cerrar Videos
+            </button>
+        </div>
+    </header>
+
+    <section id="seccion-problematica" style="background-color: #edf2f7; padding: 80px 20px;">
+        <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center;">
+            
+            <div style="flex: 1; min-width: 320px; background: white; padding: 35px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                <h2 style="color: #e53e3e; margin-bottom: 10px;"><i class="fas fa-bullhorn"></i> Alza la Voz por García</h2>
+                <p style="color: #4a5568; margin-bottom: 20px; font-size: 0.95rem;">¿Conoces una situación de desigualdad alimentaria en <b>García, N.L.</b>? Repórtala de forma segura para mapear la necesidad en nuestro municipio.</p>
+                
+                <form action="guardar_queja.php" method="POST">
+                    <textarea name="situacion" rows="5" required placeholder="Ej. En la colonia Valle de San Blas, hay familias que no tienen acceso a alimentos frescos desde las lluvias pasadas..." style="width: 100%; padding: 15px; border-radius: 10px; border: 2px solid #e2e8f0; margin-bottom: 15px; resize: none; font-family: inherit;"></textarea>
+                    
+                    <button type="submit" class="btn btn-warning" style="width: 100%; border: none; cursor: pointer; border-radius: 8px; padding: 12px; font-weight: bold;">
+                        <i class="fas fa-paper-plane"></i> Enviar Reporte Local
+                    </button>
+                </form>
+            </div>
+
+            <div style="flex: 1; min-width: 320px; text-align: center;">
+                <h2 style="color: #2d3748; margin-bottom: 15px;">Zonas Críticas en el Municipio</h2>
+                <div class="map-container" style="margin: 0 auto; background: none; border: none; position: relative;">
+                    <img src="mapa-garcia.png" alt="Mapa de García, Nuevo León" style="width: 100%; opacity: 0.85; border-radius: 15px; background: white; padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <div class="marker punto-1" style="top: 45%; left: 40%;" data-info="Valle de San Blas: Alta necesidad"></div>
+                    <div class="marker punto-2" style="top: 52%; left: 45%;" data-info="Centro de García: Requiere apoyo"></div>
+                    <div class="marker punto-3" style="top: 60%; left: 38%;" data-info="Las Lomas: Desabasto reportado"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="impact-section" id="seccion-graficas">
+        <div class="storytelling">
+            <h2>La Paradoja del Hambre</h2>
+            <p>En nuestra región, no falta comida, falta logística y empatía. Mientras muchas familias en García no saben qué comerán hoy, un tercio de lo que producimos termina en la basura.</p>
+            <div class="impact-numbers">
+                <div class="number-box">
+                    <span class="big-num">23.5M</span>
+                    <span class="small-text">Personas en pobreza alimentaria en México</span>
+                </div>
+                <div class="number-box">
+                    <span class="big-num text-danger">34%</span>
+                    <span class="small-text">Alimento desperdiciado al año</span>
+                </div>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="graficaDesperdicio"></canvas>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">🍽️ Hambre Cero</div>
+            <p>&copy; 2026 Hambre Cero. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+      
+    <a href="#inicio" class="back-to-top"><i class="fas fa-chevron-up"></i></a>
+    
+    <button onclick="resetearRol()" style="position: fixed; bottom: 20px; right: 20px; background-color: #e53e3e; color: white; padding: 12px 20px; border-radius: 50px; z-index: 1000; border: none; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-weight: bold;">
+        <i class="fas fa-bug"></i> Test: Ser Usuario
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+    function resetearRol() {
+        fetch('bajar_a_usuario.php').then(() => {
+            Swal.fire({ title: 'Modo Pruebas', text: 'Tu rol ha vuelto a ser "usuario".', icon: 'info', confirmButtonColor: '#e53e3e' })
+            .then(() => { location.reload(); });
+        });
+    }
+
+    // --- API 1: CONTROL DE ACCESO ---
+    fetch('api_rol.php')
+        .then(respuesta => respuesta.json())
+        .then(datos => {
+            const contenedorVoluntario = document.getElementById('tarjeta-voluntario');
+            const navProblematica = document.getElementById('nav-problematica');
+            const navGraficas = document.getElementById('nav-graficas');
+            const tarjetaDonar = document.getElementById('tarjeta-donar');
+            const btnLogin = document.getElementById('btn-login'); 
+            const seccionProblematica = document.getElementById('seccion-problematica');
+            const seccionGraficas = document.getElementById('seccion-graficas');
+            const mensajeRolDonacion = document.getElementById('donacion-mensaje-rol'); // Nuevo para el modal
+
+            if (datos.rol === 'invitado') {
+                if (navProblematica) navProblematica.style.display = 'none';
+                if (navGraficas) navGraficas.style.display = 'none';
+                if (tarjetaDonar) tarjetaDonar.style.display = 'none';
+                if (seccionProblematica) seccionProblematica.style.display = 'none';
+                if (seccionGraficas) seccionGraficas.style.display = 'none';
+            } else {
+                btnLogin.innerHTML = '<i class="fas fa-sign-out-alt"></i> Cerrar Sesión';
+                btnLogin.href = 'logout.php';
+                btnLogin.style.backgroundColor = '#e53e3e'; 
+                btnLogin.style.color = 'white';
+                
+                if (datos.rol === 'usuario') {
+                    if (navProblematica) navProblematica.style.display = 'none';
+                    if (navGraficas) navGraficas.style.display = 'none';
+                    if (tarjetaDonar) tarjetaDonar.style.display = 'none';
+                    if (seccionProblematica) seccionProblematica.style.display = 'none';
+                    if (seccionGraficas) seccionGraficas.style.display = 'none';
+                }
+            }
+
+            // Llenar el mensaje del modal de donación según el rol
+            if (datos.rol === 'voluntario' || datos.rol === 'admin') {
+                mensajeRolDonacion.innerHTML = `
+                    <h4 style="color: #2c7a7b; margin-bottom: 5px;"><i class="fas fa-map-marker-alt"></i> Puntos de Reunión (Exclusivo Voluntarios)</h4>
+                    <p style="color: #e53e3e; font-weight: bold; margin: 0;">Por el momento no hay puntos de reunión ni fechas próximas de acopio en García, N.L.</p>
+                    <p style="font-size: 0.85rem; color: #4a5568; margin-top: 5px;">Mantente atento a tus notificaciones. Te avisaremos en cuanto abramos una nueva campaña.</p>
+                `;
+                mensajeRolDonacion.style.borderLeftColor = '#2c7a7b';
+            } else {
+                // Por si acaso algún usuario logra abrirlo
+                mensajeRolDonacion.innerHTML = `
+                    <h4 style="color: #4a5568; margin-bottom: 5px;">¿Quieres saber dónde donar?</h4>
+                    <p style="margin: 0; font-size: 0.95rem;">La ubicación de los centros y fechas son visibles únicamente para nuestros <b>Voluntarios</b> registrados. ¡Únete a nosotros!</p>
+                `;
+            }
+
+            if (datos.rol === 'voluntario') {
+                contenedorVoluntario.innerHTML = `
+                    <div class="card" style="background-color: #ffcc00; border: 2px solid #e6b800; cursor: default; opacity: 0.95;">
+                        <h3 style="color: #ffffff;"><i class="fas fa-star"></i> Eres Voluntario</h3>
+                        <p style="color: #ffffff;">Gracias por ayudar en la logística de García.</p>
+                        <span style="display: block; margin-top: 10px; color: #ffffff; font-weight: bold; font-size: 0.9rem;">¡Insignia Dorada Obtenida!</span>
+                    </div>
+                `;
+            } else {
+                contenedorVoluntario.innerHTML = `
+                    <div class="card" onclick="confirmarUpgrade()" style="cursor: pointer; border: 2px solid #ffcc00; transition: 0.3s;">
+                        <h3>Sé Voluntario</h3>
+                        <p>Ayuda en la distribución y logística local.</p>
+                        <span style="display: block; margin-top: 10px; color: #ffcc00; font-weight: bold; font-size: 0.9rem;"><i class="fas fa-hand-holding-heart"></i> ¡Haz clic aquí!</span>
+                    </div>
+                `;
+            }
+        });
+
+    // --- FUNCIONES PARA DONACIÓN Y LA API THEMEALDB ---
+    function desplegarDonacion() {
+        // Cierra los videos si estuvieran abiertos
+        document.getElementById('contenedor-videos').style.display = 'none'; 
+        
+        const contenedor = document.getElementById('contenedor-donacion');
+        contenedor.style.display = 'block';
+        contenedor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        // Llamamos a la API para traer una foto nueva de comida
+        fetch('https://www.themealdb.com/api/json/v1/1/random.php')
+            .then(respuesta => respuesta.json())
+            .then(datos => {
+                const platillo = datos.meals[0];
+                document.getElementById('donacion-imagen-api').innerHTML = `
+                    <img src="${platillo.strMealThumb}" alt="Idea de comida" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                    <p style="font-size: 0.85rem; color: #718096; margin-top: 5px; font-weight: bold;">${platillo.strMeal}</p>
+                `;
+            })
+            .catch(error => {
+                document.getElementById('donacion-imagen-api').innerHTML = '<span style="color: #e53e3e;">No pudimos cargar la inspiración visual hoy.</span>';
+            });
+    }
+
+    function ocultarDonacion() {
+        document.getElementById('contenedor-donacion').style.display = 'none';
+        document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- FUNCIONES PARA VIDEOS ---
+    function desplegarVideos() {
+        // Cierra el panel de donación si estuviera abierto
+        document.getElementById('contenedor-donacion').style.display = 'none';
+
+        const contenedor = document.getElementById('contenedor-videos');
+        contenedor.style.display = 'block';
+        contenedor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function ocultarVideos() {
+        document.getElementById('contenedor-videos').style.display = 'none';
+        document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- GRÁFICA CIRCULAR ---
+    document.addEventListener("DOMContentLoaded", function() {
+        const canvas = document.getElementById('graficaDesperdicio');
+        if (canvas) {
+            new Chart(canvas.getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Aprovechado (66%)', 'Desperdiciado (34%)'],
+                    datasets: [{ data: [66, 34], backgroundColor: ['#2c7a7b', '#e53e3e'], borderWidth: 0, hoverOffset: 10 }]
+                },
+                options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+            });
+        }
+    });
+
+    // --- UPGRADE A VOLUNTARIO ---
+    function confirmarUpgrade() {
+        fetch('api_rol.php').then(r => r.json()).then(datos => {
+            if (datos.rol === 'invitado') {
+                Swal.fire({ title: 'Inicia Sesión', text: 'Necesitas una cuenta para ser voluntario.', icon: 'info', confirmButtonColor: '#ffcc00' })
+                .then(() => { window.location.href = 'login.php'; });
+            } else {
+                Swal.fire({ 
+                    title: '¿Quieres ser Voluntario?', 
+                    text: 'Tu cuenta tendrá permisos para ver mapas y gestionar ayuda en García.',
+                    icon: 'question', showCancelButton: true, confirmButtonColor: '#ffcc00', confirmButtonText: '¡Sí, quiero ayudar!', cancelButtonText: 'Ahora no'
+                }).then((result) => {
+                    if (result.isConfirmed) window.location.href = 'actualizar_a_voluntario.php';
+                });
+            }
+        });
+    }
+    </script>
+</body>
+</html>
